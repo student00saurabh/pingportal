@@ -1,0 +1,136 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-4">
+
+  <h2 class="fw-bold text-center mb-4 text-primary">
+    Admin Dashboard
+  </h2>
+
+  <p class="text-center text-muted mb-4">
+    Manage all registered users and monitor conversations.
+  </p>
+
+  <div class="card shadow-lg border-0 w-100">
+    <div class="card-body p-0 overflow-x-auto">
+      <table class="table table-hover mb-0 align-middle w-full">
+        <thead class="table-dark">
+          <tr>
+            <th class="d-none d-lg-table-cell">User ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% users.forEach(function(user) { %>
+          <tr>
+            <td class="text-break d-none d-lg-table-cell"><%= user._id %></td>
+            <td><%= user.username %></td>
+            <td><%= user.email %></td>
+
+            <td class="text-center d-flex justify-content-center gap-2 flex-wrap">
+
+              <!-- View Messages -->
+              <a href="/admin/userMessages/<%= user._id %>" class="btn btn-sm btn-outline-primary">
+                <i class="fa fa-message me-1"></i> Messages
+              </a>
+
+              <!-- Clear Chat -->
+              <button class="btn btn-sm btn-outline-warning"
+                onclick="openClearHistoryModal('<%= user._id %>', '<%= user.username %>')">
+                <i class="fa fa-trash-can me-1"></i> Clear Chat
+              </button>
+
+              <!-- Delete User -->
+              <button class="btn btn-sm btn-outline-danger"
+                onclick="openDeleteUserModal('<%= user._id %>', '<%= user.username %>')">
+                <i class="fa fa-user-xmark me-1"></i> Delete User
+              </button>
+
+            </td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- Confirm Delete User Modal -->
+<div class="modal fade" id="deleteUserModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title">Delete User</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="deleteUserText"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <form method="POST" id="confirmDeleteUserForm">
+          <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Clear Chat Modal -->
+<div class="modal fade" id="clearChatModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-warning">
+        <h5 class="modal-title">Clear Chat History</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="clearChatText"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <form method="POST" id="confirmClearChatForm">
+          <button type="submit" class="btn btn-warning text-white">Clear</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Clear Chat History
+  function openClearHistoryModal(userId, username) {
+    document.getElementById("clearChatText").innerHTML =
+      `Are you sure you want to clear chat history with <strong>${username}</strong>?`;
+
+    const form = document.getElementById("confirmClearChatForm");
+    form.action = `/admin/clearChat/${userId}?_method=DELETE`;
+
+    new bootstrap.Modal(document.getElementById("clearChatModal")).show();
+  }
+
+  // Delete User
+  function openDeleteUserModal(userId, username) {
+    document.getElementById("deleteUserText").innerHTML =
+      `Are you sure you want to permanently delete <strong>${username}</strong>?`;
+
+    const form = document.getElementById("confirmDeleteUserForm");
+    form.action = `/admin/deleteUser/${userId}?_method=DELETE`;
+
+    new bootstrap.Modal(document.getElementById("deleteUserModal")).show();
+  }
+</script>
+
+<style>
+  .card {
+    border-radius: 14px;
+  }
+
+  table tbody tr:hover td {
+    background-color: #f1f7ff;
+    transition: 0.25s;
+  }
+
+  .btn {
+    min-width: 110px;
+  }
+</style>

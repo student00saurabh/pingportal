@@ -1,0 +1,151 @@
+body{
+	background-color: #fff !important;
+	 font-family: "Plus Jakarta Sans", serif !important;
+	 display: flex;
+	 flex-direction: column;
+	 min-height: 100vh;
+	 color: #222 !important;
+}
+input{
+  border: 2px solid #666 !important;
+}
+.container{
+	flex: 1;
+}
+
+.navbar{
+	height: 5rem;
+	background-color: #5E72A1;
+}
+.fa-spa{ 
+	color: #5E72A1;
+	font-size: 2rem;
+}
+.nav-link{
+	color: white !important;
+	transition-duration: 0.8s !important;
+	padding: 3px 10px 3px 10px !important;
+}
+.nav-link:hover{
+	border: 2px solid #fff !important;
+	border-radius: 2rem;
+}
+.navbar-toggler {
+  background-color: #5E72A1 !important; /* Your custom color */
+  border-radius: 5px;
+}
+.custom-dropdown-bg {
+  background-color: #004466 !important; /* Replace with your own color */
+  padding: 1rem;
+  border-radius: 0 0 10px 10px; /* optional: rounded corners */
+}
+/* footer */
+.f-info-links a{
+	text-decoration: none;
+	color: white;
+	vertical-align: middle;
+}
+.f-info-links a:hover{
+	text-decoration: underline;
+}
+.f-info-links, .f-info-socials, .f-info-brand{
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.f-info-socials i{
+	font-size: 1.2rem;
+	color: #004466;
+	margin-right: 1rem;
+}
+.f-info{
+	text-align: center;
+	height: 8rem;
+	background-color: #5E72A1;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: space-evenly;
+}
+.offcanvas{
+	background-color: #5E72A1 !important;
+}
+.copyright{
+	color: #004466;
+}
+
+/* home page */
+
+ /* message */
+ .message-form {
+	position: sticky;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	background: #ffffff;
+	border-top: 1px solid #ccc;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	z-index: 1000;
+	box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.05);
+  }
+  
+  .message-inp {
+	flex-grow: 1;
+	border: none;
+	border-radius: 25px;
+	padding: 10px 15px;
+	background-color: #f1f1f1;
+	outline: none;
+	font-size: 1rem;
+	transition: all 0.3s ease;
+	box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.05);
+  }
+  
+  .message-inp:focus {
+	background-color: #fff;
+	box-shadow: 0 0 0 2px #5E72A1;
+  }
+  
+  /* Send Button */
+  .message-form button {
+	border: none;
+	background-color: #5E72A1;
+	color: white;
+	border-radius: 50%;
+	width: 42px;
+	height: 42px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: background-color 0.3s ease;
+  }
+  
+  .message-form button:hover {
+	background-color: #43538d;
+  }
+  
+  /* Make icons look good in button */
+  .message-form button i {
+	font-size: 1rem;
+  }
+  
+  /* Responsive for small devices */
+  @media (max-width: 576px) {
+	.message-inp {
+	  font-size: 0.9rem;
+	  padding: 8px 12px;
+	}
+  
+	.message-form button {
+	  width: 36px;
+	  height: 36px;
+	}
+  
+	.message-form button i {
+	  font-size: 0.9rem;
+	}
+  }
+  
